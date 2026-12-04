@@ -101,28 +101,29 @@ body.lb-open { overflow: hidden; }
 .share:focus-visible { outline: 3px solid var(--engrave); outline-offset: 3px; }
 .toast { min-height: 1.5rem; margin: .5rem 0 0; font: .95rem/1.5 var(--sans); color: var(--stone-muted); }
 
-/* ---------- Poster header: the family's picture, on a blurred copy of itself.
-   Both layers fade out with eased gradients, so the header melts into the page with no edge. */
-.hero.poster { background: var(--bg); border-bottom: 0; overflow: hidden; }
-.hero.poster .hero-bgwrap {
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgb(0 0 0 / .7) 66%, rgb(0 0 0 / .4) 80%, rgb(0 0 0 / .15) 92%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgb(0 0 0 / .7) 66%, rgb(0 0 0 / .4) 80%, rgb(0 0 0 / .15) 92%, transparent 100%);
-}
+/* ---------- Poster header: the family's picture with a clean edge, closed by a gold double rule
+   and a wheat medallion (he was the village's first tractor and combine driver). */
+.hero.poster { background: var(--bg); border-bottom: 0; }
+.poster-stage { position: relative; overflow: hidden; background: #d8c09b; }
+.hero.poster .hero-bgwrap { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
 .hero.poster .hero-bg {
   display: block; width: 100%; height: 100%; object-fit: cover;
   filter: blur(28px) saturate(1.1); transform: scale(1.2);
 }
 .hero.poster .poster-in { position: relative; display: flex; flex-direction: column; align-items: center; }
-.poster-img {
-  display: block; width: 100%; max-width: 34rem; height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .85) 72%, rgb(0 0 0 / .6) 80%, rgb(0 0 0 / .33) 88%, rgb(0 0 0 / .12) 95%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .85) 72%, rgb(0 0 0 / .6) 80%, rgb(0 0 0 / .33) 88%, rgb(0 0 0 / .12) 95%, transparent 100%);
+.poster-img { display: block; width: 100%; max-width: 34rem; height: auto; }
+.rule { position: relative; height: 6px; border-top: 1px solid var(--gold); }
+.rule::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.rule .seal {
+  position: absolute; left: 50%; top: 2px; transform: translate(-50%, -50%);
+  width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--bg), 0 0 0 6px color-mix(in srgb, var(--gold) 55%, transparent), 0 6px 18px rgb(60 40 10 / .18);
 }
+.rule .seal svg { width: 1.9rem; height: 1.9rem; }
 .hero.poster .under {
-  align-self: stretch; margin-top: -2.5rem; position: relative;
   display: flex; flex-direction: column; align-items: center; gap: .25rem;
-  padding-block: 2.25rem 3.5rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  padding-block: 2.6rem .25rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
 }
 .hero.poster .place { margin: 0; color: var(--text); font: 600 1.15rem/1.3 var(--display); }
 .hero.poster .share { margin-top: .5rem; color: #2e2213; border-color: #6b5130; background: rgb(255 250 240 / .72); }
@@ -131,14 +132,33 @@ body.lb-open { overflow: hidden; }
 .hero.poster .toast { color: #2e2213; }
 @media (min-width: 40rem) {
   .hero.poster .poster-in { padding-top: 2.5rem; }
-  .poster-img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .85) 72%, rgb(0 0 0 / .6) 80%, rgb(0 0 0 / .33) 88%, rgb(0 0 0 / .12) 95%, transparent 100%), linear-gradient(to right, transparent 0%, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .85) 72%, rgb(0 0 0 / .6) 80%, rgb(0 0 0 / .33) 88%, rgb(0 0 0 / .12) 95%, transparent 100%), linear-gradient(to right, transparent 0%, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent 100%);
-    mask-composite: intersect;
-  }
+  .poster-img { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 20px 50px rgb(40 25 5 / .28); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.song { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: 1rem; width: 100%; }
+.song-btn {
+  min-height: 3rem; padding: .6rem 1.4rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--gold); background: var(--surface); color: var(--text); font: 600 1.05rem/1.2 var(--sans);
+}
+.song-btn:hover { background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+.song-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.song-name { color: var(--muted); font-size: 1rem; }
+.song-player { width: 100%; max-width: 34rem; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+.song-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Music: starts on the visitor's first tap (phones allow sound only after one); a small corner button stops it */
+.music {
+  position: fixed; z-index: 5; right: calc(1rem + env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: 3.25rem; height: 3.25rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--gold); color: var(--accent); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 4px 16px rgb(40 25 5 / .2); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.music svg { width: 1.5rem; height: 1.5rem; }
+.music .off { display: none; }
+.music[aria-pressed="false"] .on { display: none; }
+.music[aria-pressed="false"] .off { display: block; }
+.music:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- Paper page */
 .wrap { max-width: 42rem; margin: 0 auto; padding-block: 2.75rem 1rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
@@ -229,13 +249,17 @@ dialog.lb::backdrop { background: var(--lb-bg); }
 <body>
 
 <header class="hero poster">
+<div class="poster-stage">
 <div class="hero-bgwrap" aria-hidden="true"><img class="hero-bg" src="slike/naslovna-pozadina.jpg" alt=""></div>
 <div class="poster-in">
 <h1 class="sr-only">Славко Милинковић</h1>
 <p class="sr-only"><time datetime="1933-09-28">28. септембра 1933.</time><span aria-hidden="true">–</span><time datetime="2025-01-15">15. јануара 2025.</time></p>
 <img class="poster-img" src="slike/naslovna.jpg" width="1206" height="1801" alt="Славко Милинковић, 28. септембра 1933. – 15. јануара 2025. „Мој деда већ дуго оре небеске њиве“" fetchpriority="high">
-<div class="under"><p class="place">Бешеново</p></div>
 </div>
+</div>
+<div class="rule" aria-hidden="true"><span class="seal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 23V5.5" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="3.6" rx="1.5" ry="2.5"/><ellipse cx="9.7" cy="7.2" rx="1.45" ry="2.6" transform="rotate(-35 9.7 7.2)"/><ellipse cx="14.3" cy="7.2" rx="1.45" ry="2.6" transform="rotate(35 14.3 7.2)"/><ellipse cx="9.7" cy="10.6" rx="1.45" ry="2.6" transform="rotate(-35 9.7 10.6)"/><ellipse cx="14.3" cy="10.6" rx="1.45" ry="2.6" transform="rotate(35 14.3 10.6)"/><ellipse cx="9.7" cy="14" rx="1.45" ry="2.6" transform="rotate(-35 9.7 14)"/><ellipse cx="14.3" cy="14" rx="1.45" ry="2.6" transform="rotate(35 14.3 14)"/><path d="M12 18c-2.5-.4-4.6-2-5.6-4.2M12 18c2.5-.4 4.6-2 5.6-4.2" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/></svg></span></div>
+<div class="under"><p class="place">Бешеново</p></div>
+
 </header>
 <div class="wrap">
   <main>
@@ -282,6 +306,8 @@ dialog.lb::backdrop { background: var(--lb-bg); }
   </main>
 </div>
 <footer><span class="orn" aria-hidden="true"></span><p class="sign">С љубављу, његова породица</p></footer>
+<audio id="muzika" preload="none"><source src="muzika/pesma.m4a" type="audio/mp4"></audio>
+<button class="music" type="button" aria-pressed="true" aria-label="Искључи музику" hidden><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg></button>
 
 <dialog class="lb" aria-labelledby="lb-count">
   <div class="lb-top">
@@ -309,6 +335,42 @@ dialog.lb::backdrop { background: var(--lb-bg); }
     try { await navigator.clipboard.writeText(url); toast.textContent = "Веза је копирана. Можете је налепити у поруку."; }
     catch (e) { toast.textContent = url; }
   });
+
+  /* Song: the YouTube player loads only after a tap, starting at the chosen second */
+  const songBtn = document.querySelector(".song-btn");
+  if (songBtn) songBtn.addEventListener("click", () => {
+    const box = songBtn.parentNode.querySelector(".song-player");
+    const f = document.createElement("iframe");
+    f.src = songBtn.dataset.src; f.title = "Песма";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    box.appendChild(f); box.hidden = false; songBtn.hidden = true;
+  });
+
+  /* Music: try at once (desktop may allow it), otherwise on the first tap anywhere */
+  const audio = document.getElementById("muzika");
+  const mbtn = document.querySelector(".music");
+  if (audio && mbtn) {
+    let started = false;
+    const show = () => { mbtn.hidden = false; };
+    const set = on => {
+      mbtn.setAttribute("aria-pressed", on ? "true" : "false");
+      mbtn.setAttribute("aria-label", on ? "Искључи музику" : "Укључи музику");
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      const p = audio.play();
+      if (p && p.then) p.then(show).catch(() => { started = false; });
+      else show();
+    };
+    audio.addEventListener("play", () => set(true));
+    audio.addEventListener("pause", () => set(false));
+    audio.addEventListener("ended", () => set(false));
+    ["click", "touchend", "keydown"].forEach(ev =>
+      document.addEventListener(ev, e => { if (!mbtn.contains(e.target)) start(); }, { passive: true }));
+    mbtn.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+    start();
+  }
 
   /* Lightbox: each photo has its own address (#foto-3), so Back closes it and a photo can be sent */
   const links = [...document.querySelectorAll(".gallery a.ph")];
